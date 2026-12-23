@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" preserveAspectRatio="xMidYMin slice">
+  <defs>
+    <radialGradient id="eDomeFill" cx="50%" cy="20%" r="70%">
+      <stop offset="0%" stop-color="#2249ff" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#1430b8" stop-opacity="0.62"/>
+      <stop offset="78%" stop-color="#081240" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#03050c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="eRimStroke" x1="10%" y1="0%" x2="90%" y2="0%">
+      <stop offset="0%" stop-color="#1d44ff" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#4e77ff" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#7698ff" stop-opacity="0.95"/>
+      <stop offset="72%" stop-color="#4e77ff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#1d44ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="eFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#03050c" stop-opacity="0"/>
+      <stop offset="68%" stop-color="#03050c" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#03050c" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Monumental crisp cobalt horizon dome behind My Experience & stats (matches video 00:07-00:08) -->
+  <ellipse cx="800" cy="610" rx="760" ry="490" fill="url(#eDomeFill)"/>
+  <ellipse cx="800" cy="610" rx="760" ry="490" fill="none" stroke="url(#eRimStroke)" stroke-width="2.5"/>
+
+  <!-- Subtle dark inner recess ring for refined 3D curvature -->
+  <ellipse cx="800" cy="655" rx="640" ry="410" fill="none" stroke="#3c62ff" stroke-opacity="0.16" stroke-width="1.5"/>
+
+  <!-- Seamless vertical fade into obsidian canvas -->
+  <rect width="1600" height="720" fill="url(#eFade)"/>
+</svg>

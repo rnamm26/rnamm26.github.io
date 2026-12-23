@@ -1,0 +1,5 @@
+/* ---------- transisi antar halaman ---------- */
+.page-wipe{position:fixed;inset:-30vh -10vw;z-index:999;pointer-events:none;background:linear-gradient(#1b2f99,#070b22);border-radius:50% 50% 0 0/22vh 22vh 0 0;transform:translateY(110%);transition:transform .55s cubic-bezier(.76,0,.18,1)}
+.page-wipe.cover{transform:translateY(0)}
+.page-wipe.leave{transform:translateY(-110%);border-radius:0 0 50% 50%/0 0 22vh 22vh}
+

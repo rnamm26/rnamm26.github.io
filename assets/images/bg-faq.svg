@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="fArcGrad" x1="0%" y1="0%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#0c1c6f" stop-opacity="0.45"/>
+      <stop offset="32%" stop-color="#1e45ff" stop-opacity="0.92"/>
+      <stop offset="65%" stop-color="#1432c4" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#060c2b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4068ff" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#698dff" stop-opacity="0.88"/>
+      <stop offset="70%" stop-color="#2c54ff" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#102591" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fFadeY" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#03050c" stop-opacity="0.85"/>
+      <stop offset="28%" stop-color="#03050c" stop-opacity="0"/>
+      <stop offset="72%" stop-color="#03050c" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#03050c" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Bold smooth sweeping royal blue band behind FAQ title (matches video 00:18) -->
+  <path d="M -80 460 C 260 120, 740 50, 1140 245 C 1340 342, 1520 355, 1680 280 L 1680 545 C 1450 610, 1200 540, 960 400 C 660 225, 290 285, -80 615 Z"
+        fill="url(#fArcGrad)"/>
+  <path d="M -80 460 C 260 120, 740 50, 1140 245 C 1340 342, 1520 355, 1680 280"
+        fill="none" stroke="url(#fEdge)" stroke-width="2.5"/>
+
+  <rect width="1600" height="640" fill="url(#fFadeY)"/>
+</svg>

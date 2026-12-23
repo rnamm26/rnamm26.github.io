@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ftCurve" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0a1654" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#1d44ff" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#3c67ff" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="ftEdge" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#557bff" stop-opacity="0"/>
+      <stop offset="60%" stop-color="#7c9bff" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#a2b8ff" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <path d="M 420 620 C 560 280, 840 120, 1260 60 L 1260 620 Z" fill="url(#ftCurve)"/>
+  <path d="M 420 620 C 560 280, 840 120, 1260 60" fill="none" stroke="url(#ftEdge)" stroke-width="2.5"/>
+  <path d="M 650 620 C 760 390, 960 250, 1260 210 L 1260 620 Z" fill="#060b21" opacity="0.72"/>
+</svg>

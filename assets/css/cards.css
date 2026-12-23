@@ -1,0 +1,97 @@
+/* ---------- editorial poster card styling (clean, zero slop) ---------- */
+.poster{
+  position:relative;overflow:hidden;
+  border-radius:12px;aspect-ratio:4/5;
+  padding:16px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  color:#fff;
+  box-shadow:0 12px 28px rgba(0,0,0,.32);
+  border:1px solid rgba(255,255,255,.12);
+}
+.poster.has-img{
+  background-size:cover!important;background-position:center!important;
+  padding:12px;justify-content:flex-end;
+}
+.poster.has-img::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(3,5,12,.82) 100%);pointer-events:none}
+.poster.has-img .p-top{display:none}
+.poster.has-img .p-bot{position:relative;z-index:1}
+.p-top{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.78;font-weight:700}
+.p-top i{display:inline-block;width:18px;height:2px;background:currentColor;opacity:.7}
+.p-bot strong{display:block;font-size:clamp(14px,1.5vw,19px);font-weight:800;line-height:1.12;letter-spacing:-.025em}
+.p-bot small{display:block;font-size:9.5px;font-weight:500;opacity:.78;margin-top:6px;letter-spacing:.04em}
+.pimg .p-bot strong{font-size:clamp(26px,3.2vw,42px);letter-spacing:-.035em}
+.pimg .p-bot small{font-size:11px;margin-top:10px}
+.pimg .p-top{font-size:10px}
+
+/* ---------- dedicated projects / portofolio page ---------- */
+.projects-page{min-height:100vh}
+.project-nav{justify-content:space-between}
+.project-main{max-width:1100px;margin:0 auto;padding:128px 5vw 80px}
+.project-page-hero{
+  min-height:280px;display:flex;align-items:flex-end;justify-content:space-between;
+  gap:36px;padding-bottom:42px;border-bottom:1px solid var(--border);
+}
+.project-page-copy{max-width:680px}
+.project-page-hero .subt{letter-spacing:.16em;display:flex;align-items:center;gap:12px}
+.page-line{width:32px;height:1px;background:var(--blue-soft)}
+.project-page-hero h1{
+  font-size:clamp(44px,7.5vw,82px);font-weight:800;
+  line-height:1;letter-spacing:-.045em;margin:14px 0 18px;color:#fff;
+}
+.project-page-hero h1 span{color:#355eff}
+.project-page-hero p:not(.subt){max-width:54ch;color:#b8c1e0;font-size:14px;line-height:1.75}
+.back-link{
+  flex:none;font-size:12px;font-weight:600;color:#dce2ff;
+  border-bottom:1px solid var(--blue-soft);padding-bottom:6px;transition:.2s;
+}
+.back-link:hover{color:#fff;transform:translateX(-3px)}
+
+.project-gallery{padding-top:52px}
+.gallery-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}
+.gallery-head h2{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.035em}
+.gallery-hint{font-size:10px;letter-spacing:.15em;color:var(--mut)}
+.gallery-hint span{color:var(--blue-soft);font-size:15px;margin-left:6px}
+
+.filters{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.fl{
+  padding:8px 18px;border-radius:999px;
+  border:1px solid var(--border-strong);
+  background:var(--surface);color:#dce2fa;
+  font:600 11.5px "Plus Jakarta Sans",sans-serif;cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.fl:hover{border-color:rgba(255,255,255,.3);color:#fff}
+.fl.on{background:var(--blue);border-color:var(--blue);color:#fff}
+
+.client{
+  border-radius:22px;padding:34px;margin-bottom:28px;
+  position:relative;overflow:hidden;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 24px 56px rgba(0,0,0,.48);
+}
+.client-copy{position:relative;z-index:1;max-width:520px}
+.client-index{font-size:10px!important;font-weight:700;letter-spacing:.18em!important;margin:0 0 8px!important;opacity:.82}
+.client h2{font-size:clamp(30px,5vw,54px);font-weight:800;line-height:1;letter-spacing:-.04em}
+.client-copy>p:last-child{max-width:46ch;font-size:12.5px;line-height:1.7;margin:10px 0 26px;opacity:.92}
+.project-clients .pgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.project-clients .poster{
+  min-height:175px;transition:transform .28s ease,box-shadow .28s ease;
+}
+.project-clients .poster:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(0,0,0,.42)}
+.project-clients .poster.hide{display:none}
+.project-footer{
+  max-width:1100px;margin:0 auto;padding:26px 5vw 40px;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  color:var(--mut);font-size:11px;
+}
+.project-footer>a:last-child{color:#dce2ff}
+/* HIDE TITLE & TEXT ON IMAGE SLIDES */
+.poster.has-img .p-bot {
+  display: none !important;
+}
+
+/* REMOVE DARK GRADIENT OVERLAY */
+.poster.has-img::before {
+  display: none !important;
+}

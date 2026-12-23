@@ -1,0 +1,23 @@
+/* ===== animasi ===== */
+.appgrid{display:flex;flex-wrap:wrap;gap:16px;perspective:800px}
+.appcard{width:112px;padding:18px 8px;display:flex;flex-direction:column;align-items:center;gap:12px;border-radius:16px;background:#0d1226;border:1px solid rgba(255,255,255,.09);font-size:12px;font-weight:600;color:#d6dcf5;opacity:0;transform:translateY(60px) rotate(-12deg) scale(.6);transition:opacity .5s,transform .7s cubic-bezier(.2,1.6,.4,1),box-shadow .3s,border-color .3s;transition-delay:calc(var(--i)*.1s)}
+.skills.in .appcard{opacity:1;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.skills.in .appcard:hover{transition-delay:0s;border-color:var(--c);box-shadow:0 0 34px -6px var(--c);transform:translateY(-8px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.skills.in .ap{animation:bob 3s calc(var(--i)*.35s) ease-in-out infinite}
+@keyframes bob{50%{translate:0 -6px}}
+.appcard .ap:hover{transform:none}
+
+.word b{animation-name:drop;animation-duration:1s;animation-timing-function:cubic-bezier(.2,1.5,.4,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-55vh) rotate(-35deg) scale(1.6)}to{opacity:1;transform:none}}
+.folio{animation:zoom .8s .75s cubic-bezier(.2,1.7,.4,1) forwards}
+@keyframes zoom{from{opacity:0;transform:scale(2.4) rotate(12deg)}to{opacity:1;transform:none}}
+.folio-slot{animation:sway 4s 2s ease-in-out infinite}
+@keyframes sway{50%{translate:0 -8px;rotate:-1.5deg}}
+.spark{position:fixed;width:8px;height:8px;z-index:50;pointer-events:none;background:#4f7dff;border:1px solid #fff}
+
+.cols{position:relative}
+.cols::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(#6f97ff,#1e5bff);transform:scaleY(var(--line,0));transform-origin:top}
+.col .ex.st:not(.in){opacity:0;transform:translateX(-90px) rotate(-4deg)}
+.col.off .ex.st:not(.in){transform:translateX(90px) rotate(4deg)}
+@media(max-width:760px){.cols::before{display:none}.appcard{width:96px}}
+@media(prefers-reduced-motion:reduce){.appcard{opacity:1;transform:none}.spark{display:none}}

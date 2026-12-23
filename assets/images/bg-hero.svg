@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <radialGradient id="hBgGlow" cx="48%" cy="98%" r="68%" fx="48%" fy="95%">
+      <stop offset="0%" stop-color="#1430a8" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#071036" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#03050c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hRibbonTop" x1="6%" y1="18%" x2="86%" y2="85%">
+      <stop offset="0%" stop-color="#3c67ff"/>
+      <stop offset="28%" stop-color="#1f46ff"/>
+      <stop offset="65%" stop-color="#122db8"/>
+      <stop offset="100%" stop-color="#091558"/>
+    </linearGradient>
+    <linearGradient id="hRibbonEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6d92ff" stop-opacity="0.95"/>
+      <stop offset="38%" stop-color="#325dff" stop-opacity="0.7"/>
+      <stop offset="85%" stop-color="#1630b5" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#091452" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hRibbonInner" x1="15%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#04081d"/>
+      <stop offset="55%" stop-color="#09144a"/>
+      <stop offset="100%" stop-color="#03050c"/>
+    </linearGradient>
+    <linearGradient id="hRightSweep" x1="100%" y1="25%" x2="20%" y2="100%">
+      <stop offset="0%" stop-color="#1637cc" stop-opacity="0.52"/>
+      <stop offset="60%" stop-color="#0b1a6e" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#03050c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hFadeBottom" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="68%" stop-color="#03050c" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#03050c" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#hBgGlow)"/>
+
+  <!-- Subtle counter arc right side -->
+  <path d="M 980 940 C 1130 695, 1365 520, 1660 455 L 1660 940 Z" fill="url(#hRightSweep)"/>
+
+  <!-- Primary bold sweeping 3D cobalt ribbon arch (matches video 00:00-00:01) -->
+  <path d="M -110 960 C -35 535, 325 438, 625 692 C 875 904, 1185 866, 1470 672 C 1550 618, 1618 545, 1670 468 L 1670 980 L -110 980 Z"
+        fill="url(#hRibbonTop)"/>
+
+  <!-- Clean inner shadow recess shaping the crisp 3D band -->
+  <path d="M 108 975 C 148 742, 345 702, 535 842 C 660 936, 895 966, 1165 896 L 1660 980 L 108 980 Z"
+        fill="url(#hRibbonInner)"/>
+
+  <!-- Crisp specular highlight ridge -->
+  <path d="M -105 942 C -30 532, 325 440, 625 692 C 875 904, 1185 866, 1470 672 C 1550 618, 1618 545, 1670 468"
+        fill="none" stroke="url(#hRibbonEdge)" stroke-width="3" stroke-linecap="round"/>
+
+  <rect width="1600" height="900" fill="url(#hFadeBottom)"/>
+</svg>

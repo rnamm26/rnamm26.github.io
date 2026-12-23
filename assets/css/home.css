@@ -1,0 +1,275 @@
+/* ---------- shared section & reveal ---------- */
+.sec{max-width:1100px;margin:0 auto;padding:108px 5vw 32px}
+.d3{transform-origin:50% 50%;will-change:transform}
+.st{
+  opacity:0;transform:translateY(32px);
+  transition:opacity .75s ease,transform .85s cubic-bezier(.22,1,.36,1);
+}
+.st.in{opacity:1;transform:none}
+.title{
+  font-size:clamp(28px,4.4vw,44px);
+  font-weight:800;letter-spacing:-.03em;
+  margin-bottom:22px;color:#fff;
+}
+.title.st,.title.st.in{opacity:1;transform:none}
+.title .w{
+  display:inline-block;opacity:0;transform:translateY(.55em);
+  transition:opacity .65s ease,transform .75s cubic-bezier(.22,1,.36,1);
+  transition-delay:calc(var(--k)*65ms);
+}
+.title.in .w{opacity:1;transform:none}
+.center{text-align:center}
+.subt{font-size:12px;font-weight:500;color:var(--mut);margin-bottom:8px;letter-spacing:.04em}
+
+/* ---------- About Me (royal blue framed real portrait, clean open text) ---------- */
+.about{display:grid;grid-template-columns:minmax(0,330px) 1fr;gap:56px;align-items:center}
+.photo{
+  position:relative;
+  aspect-ratio:1/1.08;
+  border-radius:22px;
+  overflow:hidden;
+  background:linear-gradient(155deg,#183cff 0%,#0b1963 58%,#040717 100%);
+  border:1px solid rgba(72,112,255,.32);
+  box-shadow:0 28px 60px rgba(0,0,0,.6);
+  clip-path:inset(0 100% 0 0 round 22px);
+  transition:clip-path 1s cubic-bezier(.7,0,.2,1),opacity .6s ease;
+}
+.photo.st.in{clip-path:inset(0 0 0 0 round 22px)}
+.portrait-img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:50% 34%;
+}
+.txt p{font-size:14px;line-height:1.8;color:#c9d0ea;max-width:56ch;margin-bottom:22px}
+.socials{display:flex;gap:12px}
+.socials a{
+  width:38px;height:38px;border-radius:10px;
+  display:grid;place-items:center;
+  background:var(--surface);
+  border:1px solid var(--border-strong);
+  color:#e8ecff;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.socials a:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
+
+/* ---------- Educations (open clean layout on canvas, zero glass box!) ---------- */
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px;margin-top:8px}
+.edu .card{
+  display:flex;gap:18px;align-items:center;
+  background:transparent;border:0;padding:8px 0;
+  box-shadow:none;
+}
+.ic{
+  width:46px;height:46px;border-radius:12px;flex:none;
+  background:#0e173a;border:1px solid rgba(255,255,255,.12);
+  color:#fff;display:grid;place-items:center;
+}
+.ic.edu-logo{
+  width:58px;height:58px;border-radius:14px;
+  padding:4px;overflow:hidden;
+  background:#ffffff;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 4px 16px rgba(10,36,160,.25);
+  display:grid;place-items:center;
+}
+.ic.edu-logo img{
+  width:100%;height:100%;
+  object-fit:contain;
+  border-radius:10px;
+  display:block;
+}
+.ic.edu-logo .edu-logo-fb{
+  display:none;
+  place-items:center;
+  width:100%;height:100%;
+  color:#0e173a;
+}
+.edu h3{font-size:18px;font-weight:700;letter-spacing:-.02em;color:#fff}
+.u{font-size:12.5px;color:#b8c1e0;text-decoration:underline;text-decoration-color:rgba(255,255,255,.28);text-underline-offset:3px;margin:2px 0}
+.edu small{font-size:11.5px;color:var(--mut)}
+
+/* ---------- Skills Software ---------- */
+.skills{margin-top:58px;display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:center}
+.skills h3{font-size:19px;font-weight:700;line-height:1.25;color:#fff}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:16px}
+.bars div{position:relative}
+.bars div::after{content:"";display:block;height:4px;border-radius:99px;background:#1a2036}
+.bars label{display:block;font-size:11px;font-weight:600;color:#d6dcf5;margin:12px 0 8px;white-space:nowrap}
+.bars s{position:absolute;left:0;bottom:0;height:4px;width:0;border-radius:99px;background:var(--c);z-index:1;transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+.ap{position:relative;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;overflow:hidden;font:800 16px "Plus Jakarta Sans",sans-serif;color:var(--c);background:#121829;border:1px solid rgba(255,255,255,.08);transition:transform .2s}
+.ap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#121829}
+.bars div:hover .ap{transform:translateY(-4px)}
+/* ---------- My Experience (crisp horizon dome + matte dark cards) ---------- */
+#exp{padding-top:128px}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+  text-align:center;margin:20px 0 48px;
+}
+.stats b,.stats em{
+  font-size:clamp(36px,5.4vw,58px);
+  font-weight:800;font-style:normal;letter-spacing:-.04em;color:#fff;
+}
+.stats em{color:#4d74ff;margin-left:2px}
+.stats small{display:block;font-size:11.5px;color:#b8c1e0;margin-top:-2px}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.col{display:grid;gap:22px}
+.col.off{margin-top:72px}
+
+.card.ex{
+  position:relative;
+  background:linear-gradient(180deg,#0d1328 0%,#080c1a 100%);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:26px 26px 24px;
+  font-size:12.5px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 42px rgba(0,0,0,.45);
+  transition:border-color .25s,transform .25s;
+}
+.card.ex:hover{border-color:rgba(72,110,255,.45);transform:translateY(-3px)}
+.ex h4{font-size:13px;font-weight:600;color:#fff;padding-right:80px}
+.ex .brand{
+  font-size:clamp(26px,3.2vw,36px);
+  font-weight:800;color:#2450ff;
+  letter-spacing:-.035em;line-height:1.1;margin:10px 0 3px;
+}
+.ex small{font-size:11.5px;color:var(--mut)}
+.tag{
+  position:absolute;right:22px;top:22px;
+  font-size:10.5px;font-weight:600;color:#d6ddfb;
+  padding:3px 10px;border-radius:999px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.11);
+}
+.ex ul{
+  list-style:none;margin-top:16px;padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.07);
+  color:#d3daf5;
+}
+.ex li{margin:7px 0;padding-left:18px;position:relative;line-height:1.55}
+.ex li::before{
+  content:"";position:absolute;left:0;top:.62em;
+  width:6px;height:6px;border-radius:50%;
+  background:#3460ff;
+}
+
+/* ---------- My Project (stacked crisp matte cards) ---------- */
+.role-badge{
+  display:inline-block;
+  padding:4px 14px;border-radius:6px;
+  background:linear-gradient(90deg,rgba(30,69,255,.92),rgba(50,92,255,.82));
+  color:#fff;font-size:12px;font-weight:600;letter-spacing:.01em;
+}
+.stack{padding:36px 0 8vh}
+.pc{
+  position:sticky;top:calc(13vh + var(--i)*24px);
+  height:min(60vh,460px);margin-bottom:40vh;
+  border-radius:24px;
+  background:linear-gradient(125deg,#0c1229 0%,#070b18 62%,#0d1b54 100%);
+  border:1px solid rgba(255,255,255,.1);
+  display:grid;grid-template-columns:1fr 1.05fr;gap:38px;
+  padding:40px 44px;align-items:center;
+  transform-origin:50% 0;will-change:transform;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 -20px 60px rgba(0,0,0,.72);
+}
+.pc:last-child{margin-bottom:0}
+.pc h3{font-size:clamp(18px,2.2vw,24px);font-weight:800;letter-spacing:-.02em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+.pc p{font-size:13px;line-height:1.78;color:#c2c9e6;max-width:44ch;margin-bottom:26px}
+.pimg{
+  position:relative;height:100%;width:100%;
+  border-radius:14px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.09);
+  background:#050814;
+  perspective:none;
+}
+.pimg .poster{
+  position:absolute;inset:0;width:100%;height:100%;
+  border-radius:0;aspect-ratio:auto;
+  padding:28px 28px 48px;
+  opacity:0;
+  visibility:hidden;
+  transform:none!important;
+  transition:none!important;
+  pointer-events:none;
+  z-index:0;
+}
+.pimg .poster.has-img{padding:16px 20px 44px}
+.pimg .poster.no-caption::before{display:none}
+.pimg .poster.on{
+  opacity:1;
+  visibility:visible;
+  transform:none!important;
+  z-index:2;
+}
+.p-counter{
+display: none !important;
+}
+.p-dots{
+  position:absolute;left:28px;right:82px;bottom:20px;z-index:4;
+  display:flex;gap:5px;align-items:center;
+  pointer-events:none;
+}
+.p-dots i{
+  height:3px;flex:1;max-width:26px;border-radius:99px;
+  background:rgba(255,255,255,.28);
+  transition:none;
+}
+.p-dots i.on{background:#fff}
+
+/* ---------- FAQ (bold diagonal cobalt curve + clean matte accordions) ---------- */
+#faq{padding-top:120px}
+.faq{max-width:740px;margin:28px auto 0}
+.q{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  margin-bottom:12px;overflow:hidden;
+  transition:border-color .2s;
+}
+.q.open{border-color:rgba(68,107,255,.55)}
+.q button{
+  width:100%;display:flex;justify-content:space-between;align-items:center;
+  padding:18px 22px;background:none;border:0;color:#fff;
+  font:600 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-align:left;
+}
+.q span{transition:transform .3s ease;color:#7a98ff;font-size:18px;line-height:1}
+.q.open span{transform:rotate(180deg)}
+.a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.q .a p{padding:0 22px 20px;color:var(--mut);font-size:13px;line-height:1.7}
+
+/* ---------- featured portfolio preview after FAQ ---------- */
+.work-feature{
+  position:relative;isolation:isolate;
+  display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:42px;
+  min-height:360px;padding:42px;
+  border:1px solid var(--border-strong);
+  border-radius:24px;
+  background:#090e21;
+  overflow:hidden;
+}
+.feature-bg{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:right center;
+  pointer-events:none;z-index:-1;
+}
+.work-feature-copy{position:relative;z-index:2}
+.work-feature-copy .title{margin:8px 0 14px}
+.work-feature-desc{max-width:42ch;color:#c2c9e6;font-size:13.5px;line-height:1.8;margin-bottom:24px}
+.work-feature .btn span{margin-left:4px}
+.work-feature-art{height:280px;position:relative}
+.feature-sheet{
+  position:absolute;width:54%;height:78%;
+  border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:22px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:0 24px 56px rgba(0,0,0,.55);
+}
+.feature-sheet span{font-size:clamp(22px,3.6vw,38px);font-weight:800;line-height:.94;letter-spacing:-.04em}
+.feature-sheet small{font-size:8.5px;letter-spacing:.14em;opacity:.8}
+.sheet-back{top:6%;left:12%;background:linear-gradient(145deg,#1d40e8,#091246);transform:rotate(-8deg)}
+.sheet-front{right:8%;bottom:2%;background:#f2f4fa;color:#0a102b;transform:rotate(6deg);z-index:2}
+.sheet-front span{color:#152c9e}
+
+/* ---------- footer ---------- */
+footer.sec{text-align:center;color:var(--mut);padding:100px 5vw 88px}
+footer p{margin-bottom:18px;font-size:13.5px}
+

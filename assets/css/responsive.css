@@ -1,0 +1,30 @@
+/* ---------- responsive ---------- */
+@media(max-width:760px){
+  .bigw{padding:14px 10px}
+  .links{display:none}
+  nav{justify-content:space-between;padding:15px 5vw}
+  .about,.pc,.cols,.skills,.work-feature{grid-template-columns:1fr}
+  .photo{max-width:340px;margin:0 auto}
+  .col.off{margin-top:0}
+  .stats{grid-template-columns:1fr 1fr;gap:22px 14px}
+  .bars{grid-template-columns:repeat(3,1fr)}
+  .pc{height:auto;min-height:60vh;padding:28px 24px;gap:24px}
+  .pimg{height:240px}
+  .work-feature{padding:28px;gap:20px}
+  .work-feature-art{height:230px}
+  .project-page-hero{min-height:0;display:block;padding-bottom:30px}
+  .back-link{display:inline-block;margin-top:20px}
+  .project-main{padding-top:110px}
+  .gallery-head{align-items:flex-start;flex-direction:column}
+  .project-clients .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project-clients .poster{min-height:150px}
+  .project-footer{align-items:flex-start;flex-direction:column}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .st,.word b,.folio,.name,.role,.btns,.hi{opacity:1;transform:none}
+  .photo.st{clip-path:none}
+  .title .w{opacity:1;transform:none}
+  .hd,.cursor,.page-wipe{display:none!important}
+}

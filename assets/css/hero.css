@@ -1,0 +1,241 @@
+/* ---------- hero ---------- */
+.hero{
+  min-height:100vh;
+  display:grid;place-items:center;text-align:center;
+  padding:96px 5vw 60px;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  perspective:1000px;
+}
+.hin{display:flex;flex-direction:column;align-items:center;will-change:transform,opacity}
+.bigw{position:relative;will-change:transform;padding:18px 26px}
+.bigw::before{
+  content:"";
+  position:absolute;
+  left:-10%;top:10%;
+  width:72%;height:105%;
+  background:radial-gradient(ellipse 68% 62% at 38% 66%,rgba(12,56,255,.68) 0%,rgba(8,38,190,.28) 46%,transparent 76%);
+  filter:blur(28px);
+  pointer-events:none;
+  z-index:-1;
+}
+.big{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:.06em;
+  font-size:clamp(32px,9.8vw,128px);
+  line-height:1;
+  white-space:nowrap;
+  transform:perspective(1100px) rotateX(calc(var(--my,0)*-2.2deg)) rotateY(calc(var(--mx,0)*3.2deg));
+  transition:transform .22s ease-out;
+  user-select:none;
+}
+
+/* PORTO: bold geometric sans with exact P/T blue gradients + O selection box */
+.word{
+  display:inline-flex;
+  align-items:center;
+  gap:.032em;
+  font-family:"Montserrat","Plus Jakarta Sans","Inter",system-ui,sans-serif;
+  font-weight:900;
+  letter-spacing:-.035em;
+  line-height:.88;
+}
+.word b{
+  position:relative;
+  display:inline-block;
+  font-weight:900;
+  opacity:0;
+  animation:gl .8s cubic-bezier(.22,1,.36,1) forwards;
+  animation-delay:calc(var(--n)*.12s + .16s);
+}
+@keyframes gl{
+  0%{opacity:0;transform:translateY(.22em);filter:blur(6px)}
+  100%{opacity:1;transform:none;filter:none}
+}
+/* P: white on top fading strongly into electric cobalt at bottom + soft left luminous halo */
+.word .l-p{
+  background:linear-gradient(180deg,#ffffff 0%,#f4f7ff 40%,#4c77ff 72%,#062eff 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(-10px 0 18px rgba(10,58,255,.68)) drop-shadow(-3px 0 8px rgba(235,244,255,.45));
+}
+/* O: pure bright white with blue vector transform bounding box + blue cursor */
+.word .l-o{
+  color:#ffffff;
+  z-index:5;
+}
+/* R: pure crisp bright white */
+.word .l-r{
+  color:#ffffff;
+}
+/* T: electric cobalt at top bar fading cleanly into bright white at bottom stem */
+.word .l-t{
+  background:linear-gradient(180deg,#0630ff 0%,#2655ff 26%,#86a6ff 48%,#ffffff 66%,#ffffff 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+/* O2: pure bright white to complete PORTO */
+.word .l-o2{
+  color:#ffffff;
+}
+
+/* Vector transform box on letter "O" (8 blue anchor nodes + blue arrow cursor) */
+.sel-o{
+  position:absolute;
+  inset:-.025em -.045em;
+  border:1.5px solid rgba(40,104,255,.82);
+  pointer-events:none;
+  opacity:0;
+  animation:hdIn .35s .68s forwards;
+}
+.sel-o u{
+  position:absolute;
+  width:max(.048em,5px);
+  height:max(.048em,5px);
+  background:#2d6cff;
+  border:1px solid #96b8ff;
+}
+.o-cursor{
+  position:absolute;
+  width:.29em;
+  height:.29em;
+  right:-.18em;
+  top:44%;
+  z-index:8;
+  pointer-events:none;
+  filter:drop-shadow(0 3px 10px rgba(0,22,120,.75));
+  opacity:0;
+  animation:oCurIn .65s .82s cubic-bezier(.22,1,.36,1) forwards, oCurFloat 3.6s 1.6s ease-in-out infinite;
+}
+@keyframes oCurIn{
+  from{opacity:0;transform:translate(.32em,.24em) scale(.86)}
+  to{opacity:1;transform:translate(0,0) scale(1)}
+}
+@keyframes oCurFloat{
+  0%,100%{transform:translate(0,0)}
+  50%{transform:translate(-.03em,-.025em)}
+}
+
+/* Folio: sharp solid royal-blue box expanding left→right with 8 hollow white transform handles */
+.folio-slot{
+  position:relative;
+  display:inline-grid;
+  align-items:center;
+  justify-items:start;
+  margin-left:.015em;
+}
+.folio-measure{
+  grid-area:1/1;
+  visibility:hidden;
+  pointer-events:none;
+  font-family:"Instrument Serif","Playfair Display","Liberation Serif",Georgia,serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:1.08em;
+  letter-spacing:-.015em;
+  line-height:1;
+  padding:.08em .12em .10em;
+  white-space:nowrap;
+}
+.folio{
+  grid-area:1/1;
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  background:linear-gradient(135deg,#0d37ff 0%,#0626dd 100%);
+  color:#f5f8ff;
+  border-radius:0;
+  padding:.08em .12em .10em;
+  min-width:.32em;
+  min-height:1.18em;
+  box-shadow:0 14px 44px rgba(10,46,255,.38);
+  opacity:0;
+  animation:gl .6s .68s cubic-bezier(.22,1,.36,1) forwards;
+  transition:width .18s cubic-bezier(.22,1,.36,1),box-shadow .25s ease;
+}
+.folio .ty{
+  position:relative;
+  display:inline-block;
+  font-family:"Instrument Serif","Playfair Display","Liberation Serif",Georgia,serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:1.08em;
+  letter-spacing:-.015em;
+  line-height:1;
+  white-space:nowrap;
+  color:#f5f8ff;
+}
+.caret{
+  display:inline-block;
+  width:.028em;
+  height:.72em;
+  background:rgba(255,255,255,.88);
+  margin-left:.03em;
+  vertical-align:-.03em;
+  animation:cb .6s steps(1) infinite;
+}
+@keyframes cb{50%{opacity:0}}
+
+/* 8 hollow white-stroked transform handles on the expanding Folio box */
+.sel-f{
+  position:absolute;
+  inset:-1px;
+  border:1px solid rgba(255,255,255,.32);
+  pointer-events:none;
+}
+.sel-f u{
+  position:absolute;
+  width:max(.056em,7px);
+  height:max(.056em,7px);
+  background:rgba(6,12,32,.55);
+  border:1.5px solid rgba(255,255,255,.92);
+}
+/* Shared 8-point handle anchor coordinates */
+.sel-o .c1,.sel-f .c1{left:0;top:0;transform:translate(-50%,-50%)}
+.sel-o .c2,.sel-f .c2{right:0;top:0;transform:translate(50%,-50%)}
+.sel-o .c3,.sel-f .c3{left:0;bottom:0;transform:translate(-50%,50%)}
+.sel-o .c4,.sel-f .c4{right:0;bottom:0;transform:translate(50%,50%)}
+.sel-o .m1,.sel-f .m1{left:50%;top:0;transform:translate(-50%,-50%)}
+.sel-o .m2,.sel-f .m2{left:50%;bottom:0;transform:translate(-50%,50%)}
+.sel-o .m3,.sel-f .m3{left:0;top:50%;transform:translate(-50%,-50%)}
+.sel-o .m4,.sel-f .m4{right:0;top:50%;transform:translate(50%,-50%)}
+
+@keyframes hdIn{to{opacity:1}}
+.hero.hit .folio{box-shadow:0 16px 56px rgba(18,64,255,.6)}
+.no-handles .sel-o,.no-handles .sel-f,.no-handles .o-cursor{display:none!important}
+
+.hi{
+  margin-top:34px;
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11.5px;font-weight:500;color:#dce2fa;
+  padding:5px 14px;border-radius:999px;
+  background:#0a0f22;border:1px solid var(--border-strong);
+  opacity:0;
+}
+.hi i{width:6px;height:6px;border-radius:50%;background:#2fe38a}
+.name{
+  font-size:clamp(30px,5.2vw,52px);
+  font-weight:800;letter-spacing:-.03em;
+  margin:14px 0 4px;
+  color:#fff;
+  opacity:0;
+}
+.role{font-size:13.5px;color:var(--mut);margin-bottom:24px;opacity:0}
+.btns{display:flex;gap:12px;opacity:0}
+.hero.go .hi{animation:up .75s 0s both}
+.hero.go .name{animation:up .75s .1s both}
+.hero.go .role{animation:up .75s .2s both}
+.hero.go .btns{animation:up .75s .3s both}
+.hero.fast .word b,.hero.fast .folio{animation-duration:.01s;animation-delay:0s}
+.hero.fast .hd,.hero.fast .cursor{display:none}
+@keyframes up{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:none}
+}
+

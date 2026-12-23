@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Portofolio — Raihan Am</title>
+<meta name="description" content="Portofolio Raihan Aulia Mubarok, pelajar RPL SMKN 5 Malang: desain grafis, model 3D, dan pengembangan web.">
+<meta property="og:title" content="Portofolio Raihan AM.">
+<meta property="og:description" content="Desain grafis, model 3D, dan pengembangan web.">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#03050c">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Montserrat:wght@800;900&family=Playfair+Display:ital,wght@1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/cards.css">
+<link rel="stylesheet" href="assets/css/transition.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="assets/css/projects.css">
+<link rel="stylesheet" href="assets/css/anim.css">
+
+<style>
+/* === FLOATING GLASSMORPHISM NAVBAR === */
+nav#nav.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 820px);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  z-index: 1000;
+  background: rgba(10, 14, 26, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(185, 208, 255, 0.14);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+nav#nav.navbar.scrolled {
+  top: 14px;
+  width: min(90%, 720px);
+  background: rgba(5, 8, 18, 0.85);
+  border-color: rgba(30, 91, 255, 0.35);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 20px rgba(30, 91, 255, 0.12);
+}
+
+nav#nav.navbar .logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+nav#nav.navbar .logo i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(30, 91, 255, 0.16);
+  border: 1px solid rgba(185, 208, 255, 0.25);
+  color: #b9d0ff;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+nav#nav.navbar .logo:hover i {
+  background: #1e5bff;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+nav#nav.navbar .links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+nav#nav.navbar .links a {
+  position: relative;
+  text-decoration: none;
+  color: rgba(232, 238, 255, 0.72);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+nav#nav.navbar .links a:hover,
+nav#nav.navbar .links a.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+nav#nav.navbar .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+nav#nav.navbar .btn-nav {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #1e5bff;
+  padding: 8px 18px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(30, 91, 255, 0.35);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+nav#nav.navbar .btn-nav:hover {
+  background: #356eff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(30, 91, 255, 0.5);
+}
+
+.nav-toggle {
+  display: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(185, 208, 255, 0.16);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 14px;
+  height: 1.5px;
+  background: #f4f7ff;
+  border-radius: 2px;
+  transition: transform 0.3s ease;
+}
+
+.nav-toggle.open span:first-child {
+  transform: translateY(3.2px) rotate(45deg);
+}
+
+.nav-toggle.open span:last-child {
+  transform: translateY(-3.2px) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  nav#nav.navbar .links {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+    background: rgba(8, 12, 24, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(185, 208, 255, 0.15);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.25s ease;
+  }
+
+  nav#nav.navbar .links.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  nav#nav.navbar .links a {
+    text-align: center;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  nav#nav.navbar .btn-nav {
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav id="nav" class="navbar">
+  <a href="#home" class="logo" aria-label="Beranda">
+    <i aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+      stroke="currentColor" stroke-width="2.4"
+      stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8.5" r="3.5"/>
+        <path d="M5 19.5c1.5-3.4 4-5 7-5s5.5 1.6 7 5"/>
+      </svg>
+    </i>
+  </a>
+
+  <div class="links" id="navLinks">
+    <a href="#about">Tentang Saya</a>
+    <a href="#exp">Perjalanan</a>
+    <a href="projects.html">Portofolio</a>
+    <a href="#faq">FAQ</a>
+  </div>
+
+  <div class="nav-right">
+    <a class="btn-nav" href="#contact">Kontak</a>
+    
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="home" class="hero">
+
+  <div class="hero-bg" aria-hidden="true">
+    <img src="assets/images/bg-hero.svg" alt="">
+  </div>
+
+  <div class="hin" id="hin">
+
+    <div class="bigw" id="bigw">
+      <div class="big" aria-label="PORTOFolio">
+
+        <span class="word" aria-hidden="true">
+          <b class="l-p" style="--n:0">P</b>
+          <b class="l-o" style="--n:1">
+            O
+            <i class="sel-o" aria-hidden="true">
+              <u class="c1"></u><u class="c2"></u>
+              <u class="c3"></u><u class="c4"></u>
+              <u class="m1"></u><u class="m2"></u>
+              <u class="m3"></u><u class="m4"></u>
+            </i>
+            <svg class="o-cursor" viewBox="0 0 28 28" aria-hidden="true">
+              <path d="M5 3l17.5 11.2-7.8 1.5-2.8 7.6z"
+              fill="#1e5bff" stroke="#b9d0ff"
+              stroke-width="1.1" stroke-linejoin="round"/>
+            </svg>
+          </b>
+          <b class="l-r" style="--n:2">R</b>
+          <b class="l-t" style="--n:3">T</b>
+          <b class="l-o2" style="--n:4">O</b>
+        </span>
+
+        <span class="folio-slot">
+          <span class="folio-measure" aria-hidden="true">Folio</span>
+          <span class="folio" id="folioBox">
+            <em class="ty" id="ty">Folio</em>
+            <i class="sel-f" aria-hidden="true">
+              <u class="c1"></u><u class="c2"></u>
+              <u class="c3"></u><u class="c4"></u>
+              <u class="m1"></u><u class="m2"></u>
+              <u class="m3"></u><u class="m4"></u>
+            </i>
+          </span>
+        </span>
+
+      </div>
+    </div>
+
+    <div class="hi"><i></i>Halo, saya</div>
+    <h1 class="name">RAIHAN AM.</h1>
+
+    <p class="role">
+      Desainer Grafis <span>|</span>
+      Desainer 3D <span>|</span>
+      Pengembang Web
+    </p>
+
+    <div class="btns">
+      <a class="btn ghost" href="#about">Tentang saya</a>
+      <a class="btn ghost" href="#project">Proyek Saya</a>
+    </div>
+
+  </div>
+</header>
+
+<!-- ABOUT ME -->
+<section id="about" class="sec d3">
+
+  <div class="about">
+
+    <div class="photo st">
+      <img src="assets/images/foto-profil.jpg"
+      alt="Foto Raihan Aulia Mubarok"
+      class="portrait-img" loading="eager">
+    </div>
+
+    <div class="txt st">
+      <h2 class="title">Tentang Saya</h2>
+
+      <p>
+        Saya Raihan Aulia Mubarok, pelajar Rekayasa Perangkat Lunak
+        yang tertarik pada desain grafis, pemodelan 3D, dan mechanical
+        design. Saya senang mengeksplorasi ide visual, membuat karya
+        digital, serta mengembangkan kemampuan melalui berbagai proyek
+        dan proses belajar.
+      </p>
+
+      <div class="socials">
+        <a href="https://www.instagram.com/rn.am121?evlk=OTFnbXVmdnZjOWJ5" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" width="18" height="18"
+          fill="none" stroke="currentColor" stroke-width="1.9"
+          stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1"
+            fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+
+        <a href="https://www.tiktok.com/@raihan_am26?_r=1&_t=ZS-9CRaK1Lm2oo" aria-label="TikTok" title="TikTok">
+          <svg viewBox="0 0 24 24" width="18" height="18"
+          fill="none" stroke="currentColor" stroke-width="1.9"
+          stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION & SKILLS -->
+<section id="edu" class="sec d3">
+
+  <h2 class="title st">Pendidikan</h2>
+
+  <div class="edu">
+    <div class="card st">
+
+      <div class="ic edu-logo">
+        <img src="assets/images/logo-smkn5.png"
+        alt="Logo SMKN 5 Malang"
+        style="width:100%;height:100%;object-fit:contain;border-radius:10px;display:block"
+        onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='grid'">
+
+        <span class="edu-logo-fb" aria-hidden="true" style="display:none">
+          <svg viewBox="0 0 24 24" width="24" height="24"
+          fill="none" stroke="currentColor" stroke-width="1.9"
+          stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10 12 5 2 10l10 5 10-5Z"/>
+            <path d="M6 12.5V17c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/>
+          </svg>
+        </span>
+      </div>
+
+      <div>
+        <h3>SMKN 5 Malang</h3>
+        <p class="u">Rekayasa Perangkat Lunak</p>
+        <small>Pelajar</small>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="skills st">
+    <h3>Keahlian<br>Aplikasi</h3>
+
+    <div class="appgrid">
+      <div class="appcard" style="--c:#a259ff;--i:0"><i class="ap">Fg<img src="assets/icons/figma.png" alt="" onerror="this.remove()"></i><span>Figma</span></div>
+      <div class="appcard" style="--c:#ff9a00;--i:1"><i class="ap">Ai<img src="assets/icons/illustrator.png" alt="" onerror="this.remove()"></i><span>Illustrator</span></div>
+      <div class="appcard" style="--c:#31a8ff;--i:2"><i class="ap">Ps<img src="assets/icons/photoshop.png" alt="" onerror="this.remove()"></i><span>Photoshop</span></div>
+      <div class="appcard" style="--c:#38c958;--i:3"><i class="ap">CD<img src="assets/icons/coreldraw.png" alt="" onerror="this.remove()"></i><span>CorelDRAW</span></div>
+      <div class="appcard" style="--c:#f5792a;--i:4"><i class="ap">Bl<img src="assets/icons/blender.png" alt="" onerror="this.remove()"></i><span>Blender</span></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- MY JOURNEY -->
+<section id="exp" class="sec d3 has-bg">
+
+  <div class="sec-bg exp-bg" aria-hidden="true">
+    <img src="assets/images/bg-experience.svg" alt="">
+  </div>
+
+  <p class="subt center st">JALUR KREATIF SAYA</p>
+  <h2 class="title center st">Perjalanan Saya.</h2>
+
+  <p class="subt center st">
+    Perjalanan belajar, bereksperimen, dan membangun ide kreatif.
+  </p>
+
+  <div class="cols">
+
+    <!-- LEFT COLUMN -->
+    <div class="col">
+
+      <div class="card ex st">
+        <span class="tag">2024</span>
+        <h4>Mulai Desain Grafis</h4>
+        <p class="brand">DASAR KREATIF</p>
+        <small>Belajar & Proyek Pribadi</small>
+
+        <ul>
+          <li>Mulai mengeksplorasi desain grafis.</li>
+          <li>Belajar typography, layout, dan visual composition.</li>
+          <li>Membuat poster dan karya visual menggunakan Photoshop.</li>
+        </ul>
+      </div>
+
+      <div class="card ex st">
+        <span class="tag">2025</span>
+        <h4>Menjelajahi Identitas Visual</h4>
+        <p class="brand">PENGEMBANGAN DESAIN GRAFIS</p>
+        <small>Proyek Kreatif Mandiri</small>
+
+        <ul>
+          <li>Mengembangkan kemampuan logo dan brand identity.</li>
+          <li>Mengeksplorasi automotive graphic dan motorcycle striping.</li>
+          <li>Mulai mengembangkan kemampuan desain menggunakan Illustrator dan CorelDRAW.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col off">
+
+      <div class="card ex st">
+        <span class="tag">2026</span>
+        <h4>Menjelajahi 3D & Pengembangan Web</h4>
+        <p class="brand">PENGEMBANGAN KREATIF DIGITAL</p>
+        <small>Belajar & Pengembangan Proyek</small>
+
+        <ul>
+          <li>Mulai mengeksplorasi pemodelan 3D menggunakan Blender.</li>
+          <li>Mengembangkan kemampuan frontend dan pengembangan web.</li>
+          <li>Mengerjakan proyek UI/UX dan aplikasi digital.</li>
+        </ul>
+      </div>
+
+      <div class="card ex st">
+        <span class="tag">2026 — SEKARANG</span>
+        <h4>Pendiri & Pemilik</h4>
+        <p class="brand">NOVARO PERFORMANCE</p>
+        <small>Brand Otomotif Mandiri</small>
+
+        <ul>
+          <li>Mengembangkan identitas visual brand otomotif.</li>
+          <li>Mengeksplorasi konsep custom motorcycle styling.</li>
+          <li>Mengembangkan ide dan arah kreatif NOVARO PERFORMANCE.</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- MY PROJECT -->
+<section id="project" class="sec">
+
+  <h2 class="title center st">Proyek Saya</h2>
+
+  <p class="subt center st">
+    <span class="role-badge">
+      Desain Grafis <i>·</i>
+      Pemodelan 3D <i>·</i>
+      Pengembangan Web
+    </span>
+  </p>
+
+  <div class="stack" id="stack"></div>
+
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="sec d3 has-bg">
+
+  <div class="sec-bg faq-bg" aria-hidden="true">
+    <img src="assets/images/bg-faq.svg" alt="">
+  </div>
+
+  <p class="subt center st">TANYA JAWAB</p>
+  <h2 class="title center st">Pertanyaan yang Sering Diajukan.</h2>
+
+  <div class="faq st">
+
+    <div class="q">
+      <button type="button">
+        Kapan Bisa Bekerja?<span>⌄</span>
+      </button>
+      <div class="a">
+        <p>Saya bisa mulai dalam waktu dekat. Hubungi saya lewat kontak di bawah.</p>
+      </div>
+    </div>
+
+    <div class="q">
+      <button type="button">
+        Punya pengalaman berapa tahun?<span>⌄</span>
+      </button>
+      <div class="a">
+        <p>
+          Saya masih mengembangkan pengalaman melalui proyek pribadi,
+          tugas sekolah, dan proses belajar.
+        </p>
+      </div>
+    </div>
+
+    <div class="q">
+      <button type="button">
+        Apa kemampuan kamu?<span>⌄</span>
+      </button>
+      <div class="a">
+        <p>
+          Graphic design, pemodelan 3D, dan pengembangan web.
+          Detail software dan kemampuan saya tampilkan di bagian Skills.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURED WORK -->
+<section id="work-preview" class="sec d3">
+
+  <div class="work-feature st">
+
+    <img src="assets/images/bg-feature.svg"
+    class="feature-bg" alt="" aria-hidden="true">
+
+    <div class="work-feature-copy">
+      <p class="subt">PORTOFOLIO PILIHAN</p>
+      <h2 class="title">Desain Grafis</h2>
+
+      <p class="work-feature-desc">
+        Jelajahi kumpulan karya visual, eksplorasi layout,
+        branding, dan konten digital yang pernah saya kerjakan.
+      </p>
+
+      <a class="btn" href="projects.html?type=graphic">
+        Lihat Proyek <span>↗</span>
+      </a>
+    </div>
+
+    <div class="work-feature-art" aria-label="Pratinjau portofolio desain grafis">
+      <div class="feature-sheet sheet-back">
+        <span>IDENTITAS<br>VISUAL</span>
+        <small>KARYA PILIHAN / 2026</small>
+      </div>
+
+      <div class="feature-sheet sheet-front">
+        <span>DESAIN ITU<br>PENTING.</span>
+        <small>RAIHAN AM. / DESAIN GRAFIS</small>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<footer id="contact" class="sec">
+
+  <h2 class="title center st">Ayo bekerja sama</h2>
+
+  <p class="center st">
+    <a class="btn" href="https://linktr.ee/Novaroprfmc">
+      Hubungi Saya
+    </a>
+  </p>
+
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/transition.js"></script>
+<script src="assets/js/anim.js"></script>
+
+<script>
+// === SCRIPT NAVBAR ===
+(() => {
+  const navbar = document.getElementById('nav');
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.classList.toggle('open', isOpen);
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

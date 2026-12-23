@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#03050c">
+
+  <title>Pemodelan 3D — Raihan Am</title>
+<meta name="description" content="Portofolio Raihan Aulia Mubarok, pelajar RPL SMKN 5 Malang: desain grafis, model 3D, dan pengembangan web.">
+<meta property="og:title" content="Portofolio Raihan AM.">
+<meta property="og:description" content="Desain grafis, model 3D, dan pengembangan web.">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/cards.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="assets/css/projects.css">
+<link rel="stylesheet" href="assets/css/anim.css">
+</head>
+
+<body class="projects-page" data-project-type="3d">
+
+  <!-- NAVIGATION -->
+  <nav id="nav" class="project-nav sc">
+    <a href="index.html#home" class="logo">RAIHAN AM.</a>
+
+    <div class="links">
+      <a href="index.html#about">Tentang Saya</a>
+      <a href="index.html#exp">Pengalaman</a>
+      <a class="on" href="projects.html">Proyek</a>
+      <a href="index.html#faq">FAQ</a>
+    </div>
+
+    <a class="btn sm" href="index.html#contact">Kontak</a>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="project-main">
+
+    <section class="project-page-hero has-bg">
+      <div class="sec-bg proj-bg" aria-hidden="true">
+        <img src="assets/images/bg-projects.svg" alt="">
+      </div>
+
+      <div class="project-page-copy">
+        <p class="subt hero-kicker">
+          <span class="page-line"></span>
+          <span id="pageEyebrow">Karya Pilihan</span>
+        </p>
+
+        <h1 id="pageTitle">
+          Pemodelan 3D<span>.</span>
+        </h1>
+
+        <p id="pageDescription">
+          Automotive, product visualization, mechanical design, dan rendering.
+        </p>
+      </div>
+
+      <a href="projects.html" class="back-link">← Semua Kategori</a>
+    </section>
+
+    <!-- FILTER AND PROJECT GALLERY -->
+    <section class="project-gallery">
+      <div class="filters" id="filters"></div>
+      <div class="project-clients" id="clients"></div>
+    </section>
+
+  </main>
+
+  <!-- PROJECT MODAL -->
+  <div class="project-modal" id="projectModal" hidden>
+
+    <div class="modal-backdrop" data-close-modal></div>
+
+    <div class="modal-dialog"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modalTitle">
+
+      <button type="button"
+              class="modal-close"
+              id="modalClose"
+              aria-label="Tutup">×</button>
+
+      <div class="modal-grid">
+
+        <div class="modal-left">
+          <div class="modal-media" id="modalMedia"></div>
+          <div class="modal-thumbs" id="modalThumbs" hidden></div>
+        </div>
+
+        <div class="modal-right">
+          <p class="modal-eyebrow" id="modalEyebrow"></p>
+          <h2 id="modalTitle"></h2>
+          <p class="modal-desc" id="modalDesc"></p>
+
+          <ul class="modal-specs" id="modalSpecs" hidden></ul>
+
+          <div class="modal-tools" id="modalTools" hidden></div>
+          <div class="modal-links" id="modalLinks" hidden></div>
+
+          <div class="modal-nav">
+            <button type="button" class="btn sm ghost" id="modalPrev">
+              ← Sebelumnya
+            </button>
+
+            <span class="modal-counter" id="modalCounter"></span>
+
+            <button type="button" class="btn sm ghost" id="modalNext">
+              Berikutnya →
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="project-footer">
+    <a href="projects.html" class="back-link">← Semua Proyek</a>
+    <span>© 2026 RAIHAN AM.</span>
+    <a href="index.html#contact">Hubungi saya ↗</a>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="assets/js/projects-data.js"></script>
+  <script src="assets/js/projects.js"></script>
+
+<script src="assets/js/transition.js"></script>
+</body>
+</html>

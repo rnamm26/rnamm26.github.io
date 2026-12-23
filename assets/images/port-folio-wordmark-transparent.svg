@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1157 286" width="1157" height="286">
+  <defs>
+    <linearGradient id="gradP" gradientUnits="userSpaceOnUse" x1="0" y1="729" x2="0" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#f2f6ff"/>
+      <stop offset="72%" stop-color="#4873ff"/>
+      <stop offset="100%" stop-color="#052cff"/>
+    </linearGradient>
+    <linearGradient id="gradT" gradientUnits="userSpaceOnUse" x1="0" y1="729" x2="0" y2="0">
+      <stop offset="0%" stop-color="#052cff"/>
+      <stop offset="28%" stop-color="#2c5aff"/>
+      <stop offset="52%" stop-color="#8eabff"/>
+      <stop offset="68%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="gradBox" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e38ff"/>
+      <stop offset="100%" stop-color="#0524d6"/>
+    </linearGradient>
+    <radialGradient id="ambientPO" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0d3cff" stop-opacity="0.72"/>
+      <stop offset="46%" stop-color="#0824ad" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0b35ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPRad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2c6dff" stop-opacity="0.58"/>
+      <stop offset="45%" stop-color="#1040ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0b35ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Dark studio background matching reference hero -->
+  <!-- Focused cobalt glow pool under P and O -->
+  <ellipse cx="285.0" cy="176" rx="290" ry="125" fill="url(#ambientPO)"/>
+  <ellipse cx="117.0" cy="136.7" rx="115" ry="110" fill="url(#glowPRad)"/>
+  <!-- PORT vector paths (real outlines, no font dependency) -->
+  <g transform="translate(80.00,206.00) scale(0.19000,-0.19000)"><path d="M633 503C633 649 550 729 398 729H76V0H226V260H413C547 260 633 355 633 503ZM483 494C483 420 446 385 366 385H226V604H366C446 604 483 569 483 494Z" fill="url(#gradP)" stroke="url(#gradP)" stroke-width="26" stroke-linejoin="round"/></g>
+  <g transform="translate(348.55,206.00) scale(0.19000,-0.19000)"><path d="M677 0V27C654 40 645 55 645 87C641 302 637 312 544 352C626 384 667 443 667 532C667 645 600 729 471 729H80V0H230V289H402C467 289 495 263 495 202L493 125C493 57 497 35 516 0ZM517 511C517 446 496 414 411 414H230V604H411C493 604 517 574 517 511Z" fill="#ffffff" stroke="#ffffff" stroke-width="26" stroke-linejoin="round"/></g>
+  <g transform="translate(482.73,206.00) scale(0.19000,-0.19000)"><path d="M598 604V729H14V604H235V0H385V604Z" fill="url(#gradT)" stroke="url(#gradT)" stroke-width="26" stroke-linejoin="round"/></g>
+  <g transform="translate(203.73,206.00) scale(0.19000,-0.19000)"><path d="M742 360C742 580 603 741 390 741C176 741 40 574 40 365C40 147 177 -12 391 -12C603 -12 742 147 742 360ZM592 361C592 212 511 116 391 116C270 116 190 212 190 365C190 512 270 613 391 613C514 613 592 513 592 361Z" fill="#ffffff" stroke="#ffffff" stroke-width="26" stroke-linejoin="round"/></g>
+  <!-- Blue vector selection box around O (8 nodes) -->
+  <rect x="207.3" y="61.2" width="141.4" height="151.1" fill="none" stroke="#2662ff" stroke-width="2"/>
+  <rect x="203.8" y="57.7" width="7" height="7" fill="#2d6cff" stroke="#a0c1ff" stroke-width="1"/><rect x="274.5" y="57.7" width="7" height="7" fill="#2d6cff" stroke="#a0c1ff" stroke-width="1"/><rect x="345.2" y="57.7" width="7" height="7" fill="#2d6cff" stroke="#a0c1ff" stroke-width="1"/><rect x="203.8" y="133.2" width="7" height="7" fill="#2d6cff" stroke="#a0c1ff" stroke-width="1"/><rect x="345.2" y="133.2" width="7" height="7" fill="#2d6cff" stroke="#a0c1ff" stroke-width="1"/><rect x="203.8" y="208.8" width="7" height="7" fill="#2d6cff" stroke="#a0c1ff" stroke-width="1"/><rect x="274.5" y="208.8" width="7" height="7" fill="#2d6cff" stroke="#a0c1ff" stroke-width="1"/><rect x="345.2" y="208.8" width="7" height="7" fill="#2d6cff" stroke="#a0c1ff" stroke-width="1"/>
+  <!-- Blue Folio box (sharp corners) -->
+  <rect x="626.8" y="44.1" width="456.9" height="184.0" fill="url(#gradBox)"/>
+  <rect x="626.8" y="44.1" width="456.9" height="184.0" fill="none" stroke="#9db8ff" stroke-width="1" stroke-opacity="0.45"/>
+  <!-- Italic serif Folio vector paths -->
+  <g transform="translate(651.25,202.00) scale(0.19600,-0.19600)"><path d="M613 500 645 653H147V637C213 631 224 625 224 597C224 581 220 557 213 532L90 90C72 30 65 24 8 16V0H260V16C202 19 184 30 184 60C184 69 186 81 193 105L255 328C292 326 314 325 336 325C375 325 381 324 391 320C405 313 413 299 413 279C413 263 411 251 405 220L422 215L498 449L480 454C435 364 432 363 264 361L330 594C336 614 350 620 391 620C560 620 595 607 595 544C595 537 595 533 594 521C593 514 593 510 592 502Z" fill="#f5f8ff"/></g><g transform="translate(768.01,202.00) scale(0.19600,-0.19600)"><path d="M468 301C468 384 410 441 325 441C284 441 246 431 207 410C102 354 27 237 27 129C27 42 83 -11 174 -11C240 -11 304 18 362 76C428 141 468 225 468 301ZM384 326C384 254 353 157 310 92C272 37 233 10 189 10C142 10 111 46 111 101C111 173 139 259 185 329C225 389 269 420 313 420C356 420 384 383 384 326Z" fill="#f5f8ff"/></g><g transform="translate(863.01,202.00) scale(0.19600,-0.19600)"><path d="M241 114 228 123C219 112 210 100 202 89C169 47 151 32 133 32C123 32 118 38 118 50C118 60 123 80 128 99L279 678L274 683C215 670 177 663 118 656V640H135C166 640 186 631 186 617C186 614 185 607 182 599L45 71C42 61 41 53 41 45C41 8 58 -11 90 -11C142 -11 176 18 241 114Z" fill="#f5f8ff"/></g><g transform="translate(914.50,202.00) scale(0.19600,-0.19600)"><path d="M235 103 222 114C179 57 157 36 140 36C132 36 124 43 124 51C124 67 134 97 140 117L228 439L225 441C124 422 104 419 65 416V400C119 399 128 396 128 376C128 368 125 351 119 332L71 155C55 95 49 66 49 46C49 9 65 -11 95 -11C142 -11 178 19 235 103ZM276 588C276 617 253 643 226 643C199 643 179 621 179 590C179 558 198 537 227 537C253 537 276 560 276 588Z" fill="#f5f8ff"/></g><g transform="translate(965.98,202.00) scale(0.19600,-0.19600)"><path d="M468 301C468 384 410 441 325 441C284 441 246 431 207 410C102 354 27 237 27 129C27 42 83 -11 174 -11C240 -11 304 18 362 76C428 141 468 225 468 301ZM384 326C384 254 353 157 310 92C272 37 233 10 189 10C142 10 111 46 111 101C111 173 139 259 185 329C225 389 269 420 313 420C356 420 384 383 384 326Z" fill="#f5f8ff"/></g>
+  <!-- 8 hollow white-stroked transform handles -->
+  <rect x="621.8" y="39.1" width="10" height="10" fill="#070d21" stroke="#ffffff" stroke-width="1.8"/><rect x="850.3" y="39.1" width="10" height="10" fill="#070d21" stroke="#ffffff" stroke-width="1.8"/><rect x="1078.7" y="39.1" width="10" height="10" fill="#070d21" stroke="#ffffff" stroke-width="1.8"/><rect x="621.8" y="131.1" width="10" height="10" fill="#070d21" stroke="#ffffff" stroke-width="1.8"/><rect x="1078.7" y="131.1" width="10" height="10" fill="#070d21" stroke="#ffffff" stroke-width="1.8"/><rect x="621.8" y="223.2" width="10" height="10" fill="#070d21" stroke="#ffffff" stroke-width="1.8"/><rect x="850.3" y="223.2" width="10" height="10" fill="#070d21" stroke="#ffffff" stroke-width="1.8"/><rect x="1078.7" y="223.2" width="10" height="10" fill="#070d21" stroke="#ffffff" stroke-width="1.8"/>
+  <!-- Blue vector pointer cursor sitting on top of O/R -->
+  <g transform="translate(344.7,138.7) scale(1.38)"><path d="M0 0 L22 14 L12 16 L8 25 Z" fill="#1e5bff" stroke="#b9d0ff" stroke-width="1.2" stroke-linejoin="round"/></g>
+</svg>

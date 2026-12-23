@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#03050c">
+<title>Portofolio — Raihan Am</title>
+<meta name="description" content="Portofolio Raihan Aulia Mubarok, pelajar RPL SMKN 5 Malang: desain grafis, model 3D, dan pengembangan web.">
+<meta property="og:title" content="Portofolio Raihan AM.">
+<meta property="og:description" content="Desain grafis, model 3D, dan pengembangan web.">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/cards.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="assets/css/projects.css">
+<link rel="stylesheet" href="assets/css/anim.css">
+
+<style>
+/* === FLOATING GLASSMORPHISM NAVBAR === */
+nav#nav.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 820px);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  z-index: 1000;
+  background: rgba(10, 14, 26, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(185, 208, 255, 0.14);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+nav#nav.navbar.scrolled {
+  top: 14px;
+  width: min(90%, 720px);
+  background: rgba(5, 8, 18, 0.85);
+  border-color: rgba(30, 91, 255, 0.35);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 20px rgba(30, 91, 255, 0.12);
+}
+
+nav#nav.navbar .logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+nav#nav.navbar .logo i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(30, 91, 255, 0.16);
+  border: 1px solid rgba(185, 208, 255, 0.25);
+  color: #b9d0ff;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+nav#nav.navbar .logo:hover i {
+  background: #1e5bff;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+nav#nav.navbar .links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+nav#nav.navbar .links a {
+  position: relative;
+  text-decoration: none;
+  color: rgba(232, 238, 255, 0.72);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+nav#nav.navbar .links a:hover,
+nav#nav.navbar .links a.active,
+nav#nav.navbar .links a.on {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+nav#nav.navbar .links a.on {
+  border: 1px solid rgba(185, 208, 255, 0.16);
+}
+
+nav#nav.navbar .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+nav#nav.navbar .btn-nav {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #1e5bff;
+  padding: 8px 18px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(30, 91, 255, 0.35);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+nav#nav.navbar .btn-nav:hover {
+  background: #356eff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(30, 91, 255, 0.5);
+}
+
+.nav-toggle {
+  display: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(185, 208, 255, 0.16);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 14px;
+  height: 1.5px;
+  background: #f4f7ff;
+  border-radius: 2px;
+  transition: transform 0.3s ease;
+}
+
+.nav-toggle.open span:first-child {
+  transform: translateY(3.2px) rotate(45deg);
+}
+
+.nav-toggle.open span:last-child {
+  transform: translateY(-3.2px) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  nav#nav.navbar .links {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+    background: rgba(8, 12, 24, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(185, 208, 255, 0.15);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.25s ease;
+  }
+
+  nav#nav.navbar .links.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  nav#nav.navbar .links a {
+    text-align: center;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  nav#nav.navbar .btn-nav {
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+}
+
+/* Ruang aman agar hero tidak ketutupan fixed pill navbar */
+.project-main {
+  padding-top: 96px;
+}
+</style>
+</head>
+<body class="projects-page" data-project-type="hub">
+
+<!-- NAVIGATION -->
+<nav id="nav" class="navbar project-nav sc">
+  <a href="index.html#home" class="logo" aria-label="Beranda">
+    <i aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.5-3.4 4-5 7-5s5.5 1.6 7 5"/></svg>
+    </i>
+  </a>
+
+  <div class="links" id="navLinks">
+    <a href="index.html#about">Tentang Saya</a>
+    <a href="index.html#exp">Pengalaman</a>
+    <a class="on" href="projects.html">Portofolio</a>
+    <a href="index.html#faq">FAQ</a>
+  </div>
+
+  <div class="nav-right">
+    <a class="btn-nav" href="index.html#contact">Kontak</a>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<main class="project-main">
+  <section class="project-page-hero has-bg">
+    <div class="sec-bg proj-bg" aria-hidden="true">
+      <img src="assets/images/bg-projects.svg" alt="">
+    </div>
+    <div class="project-page-copy">
+      <p class="subt hero-kicker"><span class="page-line"></span>Portofolio</p>
+      <h1>Karya Pilihan<span>.</span></h1>
+    </div>
+    <p class="hero-sub">Jelajahi tiga sisi karya saya: desain visual, pemodelan 3D, dan pengembangan web.</p>
+  </section>
+  <section class="hub-grid" id="hubGrid"></section>
+</main>
+
+<footer class="project-footer">
+  <a href="index.html#home" class="back-link">← Kembali ke Beranda</a>
+  <span>© 2026 RAIHAN AM.</span>
+  <a href="index.html#contact">Hubungi saya ↗</a>
+</footer>
+
+<script src="assets/js/projects-data.js"></script>
+<script src="assets/js/projects.js"></script>
+<script src="assets/js/transition.js"></script>
+
+<script>
+// === SCRIPT NAVBAR ===
+(() => {
+  const navbar = document.getElementById('nav');
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  if (navbar) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  }
+
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.classList.toggle('open', isOpen);
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
